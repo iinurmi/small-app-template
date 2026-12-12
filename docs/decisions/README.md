@@ -6,15 +6,16 @@ Short notes on **why** the app is built the way it is, so nobody (human or AI) u
 - Don't edit old decisions. If one changes, write a new record that replaces it and mark the old one **Superseded by NNNN**.
 - Write one when a choice is hard to reverse or someone would reasonably ask "why not X?" Examples: changing how login works, the database, the hosting, or the data model.
 
-Records 0001–0005 come with the template (from the CS Team Calendar). Number your app's own decisions from 0006.
+Records 0001–0006 come with the template (0001–0005 from the CS Team Calendar). Number your app's own decisions from 0007.
 
 | # | Decision | Status |
 |---|---|---|
 | [0001](0001-zero-dependencies.md) | Plain Node.js with zero npm dependencies | Accepted |
 | [0002](0002-personal-login-links.md) | Personal secret links instead of passwords | Accepted |
 | [0003](0003-sqlite-single-file.md) | SQLite in one file, self-hosted with Docker | Accepted |
-| [0004](0004-shared-server-sub-path.md) | Several apps on one domain, each under a path, behind one Caddy | Accepted |
+| [0004](0004-shared-server-sub-path.md) | Several apps on one domain, each under a path, behind one Caddy | Accepted (amended by 0006) |
 | [0005](0005-admin-password.md) | Optional admin password, set only from the server | Accepted |
+| [0006](0006-caddy-in-its-own-repo.md) | The shared Caddy lives in its own repo (server-caddy) | Accepted |
 
 Template:
 

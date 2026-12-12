@@ -12,6 +12,9 @@ Sections to use: **Added**, **Changed**, **Fixed**, **Removed**, **Security**.
 
 ## [Unreleased]
 
+### Changed
+- **HTTPS comes from a shared setup of its own.** The Caddy that handles HTTPS is now a small separate repo, [server-caddy](https://github.com/iinurmi/server-caddy), set up once per server, instead of living inside the CS calendar. `docs/HOSTING.md` part A and the reload command are updated. See [decision 0006](docs/decisions/0006-caddy-in-its-own-repo.md).
+
 ## [0.1.0] – 2026-12-06
 
 ### Added
