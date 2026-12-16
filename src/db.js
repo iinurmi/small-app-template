@@ -45,6 +45,20 @@ const MIGRATIONS = [
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
   );
   `,
+  // v3: security log (decision 0008). No foreign keys on purpose: events outlive deleted members.
+  // Kept 90 days, cleaned up automatically by logEvent() in app.js.
+  `
+  CREATE TABLE events (
+    id INTEGER PRIMARY KEY,
+    at INTEGER NOT NULL,          -- time in milliseconds (Date.now())
+    type TEXT NOT NULL,           -- e.g. login.link.ok, member.update (see app.js)
+    actor_id INTEGER,             -- who did it (NULL = not logged in)
+    target_id INTEGER,            -- which member it was done to, if any
+    ip TEXT,                      -- shortened address only (1.2.3.0 or 2001:db8:1::), see truncateIp()
+    detail TEXT                   -- short fixed words from the code, never user text or secrets
+  );
+  CREATE INDEX events_at ON events(at);
+  `,
 ];
 
 export function openDb(file) {

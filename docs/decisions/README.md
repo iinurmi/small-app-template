@@ -6,7 +6,7 @@ Short notes on **why** the app is built the way it is, so nobody (human or AI) u
 - Don't edit old decisions. If one changes, write a new record that replaces it and mark the old one **Superseded by NNNN**.
 - Write one when a choice is hard to reverse or someone would reasonably ask "why not X?" Examples: changing how login works, the database, the hosting, or the data model.
 
-Records 0001–0006 come with the template (0001–0005 from the CS Team Calendar). Number your app's own decisions from 0007.
+Records 0001–0008 come with the template (0001–0005 from the CS Team Calendar). Number your app's own decisions from 0009.
 
 | # | Decision | Status |
 |---|---|---|
@@ -16,6 +16,8 @@ Records 0001–0006 come with the template (0001–0005 from the CS Team Calenda
 | [0004](0004-shared-server-sub-path.md) | Several apps on one domain, each under a path, behind one Caddy | Accepted (amended by 0006) |
 | [0005](0005-admin-password.md) | Optional admin password, set only from the server | Accepted |
 | [0006](0006-caddy-in-its-own-repo.md) | The shared Caddy lives in its own repo (server-caddy) | Accepted |
+| [0007](0007-owasp-security-audit.md) | Regular security audits against an OWASP checklist | Accepted |
+| [0008](0008-security-log.md) | Security log in the database, kept 90 days, with shortened addresses | Accepted |
 
 Template:
 

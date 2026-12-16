@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanItemText, cleanName, cleanText, isValidTimezone, sortItems, todayIn } from '../src/logic.js';
+import { cleanItemText, cleanName, cleanText, isValidTimezone, sortItems, todayIn, truncateIp } from '../src/logic.js';
 
 test('cleanText trims, collapses spaces and removes control characters', () => {
   assert.equal(cleanText('  a \n\t b  '), 'a b');
@@ -30,4 +30,13 @@ test('items: open first, newest first', () => {
   assert.deepEqual(sorted.map((i) => i.id), [3, 2, 1]);
   assert.equal(cleanItemText(' Milk '), 'Milk');
   assert.throws(() => cleanItemText('x'.repeat(121)));
+});
+
+test('truncateIp keeps only the network part of an address', () => {
+  assert.equal(truncateIp('203.0.113.77'), '203.0.113.0');
+  assert.equal(truncateIp('::ffff:203.0.113.77'), '203.0.113.0');
+  assert.equal(truncateIp('2001:db8:85a3:8d3:1319:8a2e:370:7348'), '2001:db8:85a3::');
+  assert.equal(truncateIp('2001:db8::1'), '2001:db8:0::');
+  assert.equal(truncateIp('::1'), '0:0:0::');
+  for (const bad of ['unknown', '', 'fe80::1%eth0', '1.2.3', 'not:an:ip', '1::2::3', undefined]) assert.equal(truncateIp(bad), null, String(bad));
 });
